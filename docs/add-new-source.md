@@ -1,6 +1,6 @@
 # เพิ่ม source/URL ใหม่ แบบครบวงจร (Quickstart สำหรับทีม)
 
-เส้นทางรวมตั้งแต่ "มี URL ใหม่" จนถึง "เปิด PR ได้" ใช้คู่กับ
+เส้นทางรวมตั้งแต่ "มี URL ใหม่" จนถึง "เปิด PR ได้" โดยใช้คู่กับ
 [คู่มือเพิ่ม Connector](connector-development.md) ที่อธิบายรายละเอียดแต่ละชั้น
 
 จำนวน source ไม่ถูกล็อกไว้ที่ 28: catalog, Explorer และ tests นับจาก generated
@@ -21,7 +21,7 @@ python scripts/new_source.py https://เว็บใหม่.go.th/ --name "ช
 
 ถ้าเครื่องยังไม่มี workspace: raw snapshot กลางของทีมอยู่บน evidence bucket
 ดึงด้วย `python tools/evidence_pull.py <source_id>` และเมื่อดึงข้อมูลใหม่ของ source ตัวเอง
-ให้ `evidence_push.py` ขึ้น bucket เป็น run ใหม่เสมอ ดู [evidence-storage.md](evidence-storage.md)
+ให้ `evidence_push.py` ขึ้น bucket เป็น run ใหม่เสมอ (ดู [evidence-storage.md](evidence-storage.md))
 
 ## ขั้น 2: Regenerate catalog/coverage (ใน repo นี้)
 
@@ -67,7 +67,7 @@ python tools/preview_privacy.py path/to/records.jsonl --source <source_id> --dat
 เมื่อพร้อมเผยแพร่จึงให้ทีม review source scope และ regenerate catalog
 endpoint ที่ connector เรียกต้องอยู่ใน runtime allowlist ของ source และไม่ใช่ restricted route
 
-จากนั้นเติม entry ใต้ `sources` ใน `config/ingestion_plans.json` โครงด้านล่างตรงกับ
+จากนั้นเติม entry ใต้ `sources` ใน `config/ingestion_plans.json` โดยโครงด้านล่างตรงกับ
 connector ที่ scaffold สร้างให้ (ขั้น 4) ซึ่งอ่าน `plan["url"]` เป็น GET หน้าแรก:
 
 ```json

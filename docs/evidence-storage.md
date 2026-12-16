@@ -73,7 +73,7 @@ raw/<department>/<source_id>/<run_id>/
 
 ข้อจำกัดปัจจุบัน: dated-path builders บางตัว (`build_public_data.py`,
 `build_source_insights.py` ฯลฯ) ยังปักพาธ run เฉพาะใน `data/qa` / `data/staged` ที่
-`evidence_pull.py` ไม่ได้สร้าง ดังนั้นงาน rebuild release เต็มรูปจึงยังต้องใช้ canonical
+`evidence_pull.py` ไม่ได้สร้าง งาน rebuild release เต็มรูปจึงยังต้องใช้ canonical
 workspace ตามที่ระบุใน [CONTRIBUTING.md](../CONTRIBUTING.md) จนกว่า bucket จะครอบส่วนนั้น
 
 ## ตั้งค่าครั้งแรก
@@ -188,7 +188,7 @@ export AIAT_EVIDENCE_ROOT=<root เดียวกับที่ pull เขี
 python -m app.cli import-flood-snapshots
 ```
 
-(หรือส่ง `--evidence-root "$AIAT_EVIDENCE_ROOT"` แทนการ export ก็ได้ สำคัญแค่ต้องเป็น
+(หรือส่ง `--evidence-root "$AIAT_EVIDENCE_ROOT"` แทนการ export ก็ได้ แต่ต้องเป็น
 root เดียวกับที่ pull ใช้ ไม่งั้น importer จะหา `data/raw` ไม่เจอ)
 
 importer ตรวจจำนวนแถวกับ `row_count` ใน manifest ของ run จึงไม่มีตัวเลข hardcode

@@ -7,7 +7,7 @@
 
 Public serving application ของ AIAT Provincial Evidence Map (FastAPI + SQLAlchemy, deploy บน Railway)
 `config/source_catalog.json` เป็นไฟล์ **generated** จาก canonical evidence workspace (AIAT_Project)
-ผ่าน `tools/build_source_catalog.py` และห้ามแก้ catalog ด้วยมือ
+ผ่าน `tools/build_source_catalog.py` จึงห้ามแก้ catalog ด้วยมือ
 
 ความสัมพันธ์สองฝั่ง:
 
@@ -43,7 +43,7 @@ public-repo boundary → pytest) เพิ่ม `--skip-tests` เมื่อ�
 ## กฎที่ห้ามละเมิด (สรุปจาก AGENTS.md)
 
 - ห้าม commit secret, `.env`, token, cookie, database dump, raw response, ชื่อบุคคล เบอร์โทร อีเมล ที่อยู่
-- Connector คืน Candidate เท่านั้น ห้ามเขียน `public_artifacts` หรือ auto-promote เป็น Public
+- Connector คืน Candidate เท่านั้น และห้ามเขียน `public_artifacts` หรือ auto-promote เป็น Public
 - Restricted source (ดูรายการใน `tests/test_policy.py`) ห้ามมี executable connector ใน repo นี้
 - CI และ tests ห้ามเรียก upstream network ให้ใช้ fixture/fake recorder เท่านั้น
 - ห้ามเดา grain, unit, geography, `as_of` ถ้าไม่รู้ให้คงเป็น `null`/`needs_review`
