@@ -3,7 +3,7 @@
 ที่เก็บ raw snapshot กลางของทีม แทน Google Drive + path เครื่องส่วนตัว
 เป้าหมาย: ใครก็ pull ไป build ซ้ำได้ผลเหมือนกัน และตอบได้เสมอว่าไฟล์ไหนมาจากไหนเมื่อไร
 
-- Bucket: `aiat-data-evidence` (Cloudflare R2, private เสมอ — raw อาจมีข้อมูลส่วนบุคคล)
+- Bucket: `aiat-data-evidence` (Cloudflare R2, private เสมอ เพราะ raw อาจมีข้อมูลส่วนบุคคล)
 - Layout บน bucket:
 
 ```text
@@ -16,7 +16,7 @@ raw/<department>/<source_id>/<run_id>/
 - `run_id` = UTC timestamp รูปแบบ `20260818T041500Z`
 - `department` มาจาก `group` ใน generated `config/source_catalog.json` เท่านั้น:
   `f1`, `f2`, `f3`, `f4` หรือ `spu`
-- กฎเหล็ก: หนึ่ง run = หนึ่งโฟลเดอร์ canonical ห้ามแก้ย้อนหลัง — ดึงใหม่คือ run ใหม่
+- กฎเหล็ก: หนึ่ง run = หนึ่งโฟลเดอร์ canonical ห้ามแก้ย้อนหลัง ถ้าดึงใหม่จะเป็น run ใหม่
   (`evidence_push.py` ปฏิเสธ run_id ซ้ำ และ bucket ตั้ง lock กันลบ/ทับบน prefix canonical `raw/<department>/`)
 - ข้อยกเว้น legacy keys: หลังย้ายไป `raw/<department>/<source_id>/<run_id>/` แล้ว
   key รูปแบบเก่า `raw/<source_id>/<run_id>/<file>` ลบได้เมื่อ verify แล้วว่าสำเนา canonical
@@ -67,13 +67,13 @@ raw/<department>/<source_id>/<run_id>/
 | สมาชิกทุกคน | key read-only ใน `.env` | pull ทุก run, import, build ซ้ำได้ผลเหมือนกันทุกเครื่อง |
 | คนดูแล source | key read-write เพิ่ม | push run ใหม่ของ source ตัวเอง |
 
-กติกาที่ทำให้ทั้งทีมไม่ชนกัน: (1) run ห้ามแก้ย้อนหลัง — ดึงใหม่ = run ใหม่
+กติกาที่ทำให้ทั้งทีมไม่ชนกัน: (1) run ห้ามแก้ย้อนหลัง ถ้าดึงใหม่จะเป็น run ใหม่
 (2) เส้นทาง raw (push / pull / flood importer) อ่าน hash และจำนวนแถวจาก manifest ของ run
-ไม่อ่านค่าที่ฝังในโค้ด (3) CI ไม่มี credential — ความถูกต้องของ PR พิสูจน์ด้วย fixture เท่านั้น
+ไม่อ่านค่าที่ฝังในโค้ด (3) CI ไม่มี credential ส่วนความถูกต้องของ PR พิสูจน์ด้วย fixture เท่านั้น
 
 ข้อจำกัดปัจจุบัน: dated-path builders บางตัว (`build_public_data.py`,
 `build_source_insights.py` ฯลฯ) ยังปักพาธ run เฉพาะใน `data/qa` / `data/staged` ที่
-`evidence_pull.py` ไม่ได้สร้าง — งาน rebuild release เต็มรูปจึงยังต้องใช้ canonical
+`evidence_pull.py` ไม่ได้สร้าง ดังนั้นงาน rebuild release เต็มรูปจึงยังต้องใช้ canonical
 workspace ตามที่ระบุใน [CONTRIBUTING.md](../CONTRIBUTING.md) จนกว่า bucket จะครอบส่วนนั้น
 
 ## ตั้งค่าครั้งแรก
@@ -103,7 +103,7 @@ python tools/evidence_pull.py <source_id> --list          # ดู run ทั้
 (ค่าเริ่มต้นของ `AIAT_EVIDENCE_ROOT` = โฟลเดอร์แม่ของ repo นี้ ตรงกับที่
 `tools/build_source_catalog.py` และเพื่อน ๆ ใช้อยู่แล้ว)
 
-pull ตรวจ sha256 ทุกไฟล์เทียบ manifest — ไม่ตรงคือ exit code 2 ไม่ใช่คำเตือน
+pull ตรวจ sha256 ทุกไฟล์เทียบ manifest ถ้าไม่ตรงจะได้ exit code 2 ไม่ใช่คำเตือน
 `latest` = run_id ที่มากที่สุดตามลำดับตัวอักษร (timestamp UTC เรียงได้ตรงตัว)
 
 ### Snapshot ที่ยังไม่มีใน merged index
@@ -138,7 +138,7 @@ Manifest รอบนี้มี JSON envelope ที่ `row_count=1` หม�
 
 ## อัปโหลด run ใหม่ (คนดูแล source)
 
-1. จัดไฟล์ที่ดึงมาไว้ในโฟลเดอร์เดียว แล้วเขียน `manifest_input.json` ในโฟลเดอร์นั้น —
+1. จัดไฟล์ที่ดึงมาไว้ในโฟลเดอร์เดียว แล้วเขียน `manifest_input.json` ในโฟลเดอร์นั้น
    นี่คือส่วนเดียวที่คนต้องกรอกเอง เพราะห้ามให้เครื่องมือเดา (ตาม AGENTS.md):
 
 ```json
@@ -167,12 +167,12 @@ python tools/evidence_push.py <source_id> ./out/<run_dir>
 และอัปโหลด manifest เป็นไฟล์สุดท้าย (push ที่ล่มกลางทางจะไม่ทิ้ง run ที่ดูสมบูรณ์ไว้)
 
 - `row_count` / `sha256` อยู่ที่ run ไม่ hardcode ในซอร์สโค้ด
-- `as_of` ต้องมีทุก dataset — ข้อมูลที่ไม่มีเวลาอ้างอิงตีความไม่ได้
+- `as_of` ต้องมีทุก dataset เพราะข้อมูลที่ไม่มีเวลาอ้างอิงตีความไม่ได้
 - `grain` เป็นข้อความที่คนเขียนเอง
 
 ## ข้อห้ามที่เกี่ยวข้อง
 
-- ห้ามอ่านจาก bucket ตอน startup/request ของ web app — bucket ใช้ตอน build เท่านั้น
+- ห้ามอ่านจาก bucket ตอน startup/request ของ web app เพราะ bucket ใช้ตอน build เท่านั้น
 - ห้าม commit key ลง repo (`.env` ถูก gitignore แล้ว)
 - ห้ามแชร์ key ในช่องทางสาธารณะ ส่งตรงถึงตัวเท่านั้น และ roll ได้ทันทีจาก
   Cloudflare dashboard → R2 → Manage API tokens เมื่อสงสัยว่ารั่ว
@@ -180,8 +180,7 @@ python tools/evidence_push.py <source_id> ./out/<run_dir>
 ## ใช้กับ flood snapshot importer
 
 run แรกของ SPU flood sources ทั้ง 4 ตัว (`spu_sukhothai_care`, `spu_sukhothai_water`,
-`spu_nsn_flood`, `spu_rawangphai_uru` — run `20260815T…Z` migrate มาจาก Drive เดิม)
-อยู่บน bucket แล้ว ขั้นตอนเอาเข้า `dashboard_records` บนเครื่องตัวเอง:
+`spu_nsn_flood`, `spu_rawangphai_uru`) อยู่บน bucket แล้ว (run `20260815T…Z` migrate มาจาก Drive เดิม) ขั้นตอนเอาเข้า `dashboard_records` บนเครื่องตัวเอง:
 
 ```bash
 python tools/evidence_pull.py spu_sukhothai_care     # ทำครบทั้ง 4 source
@@ -189,9 +188,9 @@ export AIAT_EVIDENCE_ROOT=<root เดียวกับที่ pull เขี
 python -m app.cli import-flood-snapshots
 ```
 
-(หรือส่ง `--evidence-root "$AIAT_EVIDENCE_ROOT"` แทนการ export ก็ได้ — สำคัญแค่ต้องเป็น
+(หรือส่ง `--evidence-root "$AIAT_EVIDENCE_ROOT"` แทนการ export ก็ได้ สำคัญแค่ต้องเป็น
 root เดียวกับที่ pull ใช้ ไม่งั้น importer จะหา `data/raw` ไม่เจอ)
 
-importer ตรวจจำนวนแถวกับ `row_count` ใน manifest ของ run — ไม่มีตัวเลข hardcode
+importer ตรวจจำนวนแถวกับ `row_count` ใน manifest ของ run จึงไม่มีตัวเลข hardcode
 ในซอร์สโค้ดอีกแล้ว และคำสั่งนี้ต้องระบุ `--evidence-root` (หรือ export
 `AIAT_EVIDENCE_ROOT`) เสมอ เพราะ web runtime ห้ามแตะ workspace โดย default
