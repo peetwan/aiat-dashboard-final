@@ -96,7 +96,7 @@ Dataset/ความหมาย/contract/builder/`serving_manifest.json` ให
 
 เริ่มจาก `templates/connector/` และอ่าน [คู่มือเพิ่ม Connector](docs/connector-development.md)
 
-คำสั่งตรวจมาตรฐาน — ชุดเดียวกับ CI ครบในคำสั่งเดียว:
+คำสั่งตรวจมาตรฐาน (ชุดเดียวกับ CI ครบในคำสั่งเดียว):
 
 ```powershell
 python -m app.cli check

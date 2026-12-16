@@ -70,8 +70,8 @@ Repository นี้ไม่ใช่ raw data lake หลัก Raw evidence �
 
 ทุก executable source จึงมีคู่ไฟล์:
 
-- `app/connectors/<source>.py` — วิธีคุยและ parse เว็บไซต์นั้น
-- `config/connector_contracts/<source>.json` — สัญญาว่าข้อมูลคืออะไรและตรวจครบอย่างไร
+- `app/connectors/<source>.py`: วิธีคุยและ parse เว็บไซต์นั้น
+- `config/connector_contracts/<source>.json`: สัญญาว่าข้อมูลคืออะไรและตรวจครบอย่างไร
 
 `config/ingestion_plans.json` ชี้ `connector` ด้วย importable entrypoint ส่วน `app/ingestion.py` เป็น orchestrator กลางและไม่ต้องรู้รายละเอียด payload ของทุกเว็บ
 
@@ -79,9 +79,9 @@ Repository นี้ไม่ใช่ raw data lake หลัก Raw evidence �
 
 `config/source_catalog.json` เป็น generated serving catalog ของ 28 แหล่งและแยก publication policy ดังนี้; canonical `config/source_registry.json` กับ source cards อยู่ใน evidence workspace และเป็น input ตอน regenerate:
 
-- `public_candidate` 14 แหล่ง — มี reviewed projection ที่อนุญาตให้แสดงพร้อมคำเตือน
-- `metadata_only` 12 แหล่ง — แสดงชื่อ URL และสถานะ แต่ยังไม่เอาค่าข้อมูลขึ้น Dashboard
-- `restricted_local_only` 2 แหล่ง — Cloud เก็บ metadata เท่านั้นและไม่มี executable public connector (Nonthaburi)
+- `public_candidate` 14 แหล่ง: มี reviewed projection ที่อนุญาตให้แสดงพร้อมคำเตือน
+- `metadata_only` 12 แหล่ง: แสดงชื่อ URL และสถานะ แต่ยังไม่เอาค่าข้อมูลขึ้น Dashboard
+- `restricted_local_only` 2 แหล่ง: Cloud เก็บ metadata เท่านั้นและไม่มี executable public connector (Nonthaburi)
 
 การมี HTTP 200 หรือดึงข้อมูลได้ไม่เปลี่ยน source ให้เป็น accepted KPI โดยอัตโนมัติ
 

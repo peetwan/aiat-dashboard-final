@@ -27,7 +27,7 @@ python tools/scaffold_connector.py <source_id> --transport <lower_snake_case> --
 Tool จะใส่บริบทใน contract ให้ และใช้กติกาเดียวกับ runtime ตรวจ fixture
 บริบทอนุญาตเฉพาะ leaf ที่ระบุ; credential และข้อมูลส่วนตัวที่ห้ามยังถูกปฏิเสธ
 
-สำหรับ source ลำดับใหม่ที่ยังไม่อยู่ใน catalog ให้ลงทะเบียนใน canonical evidence workspace ก่อน — ในโฟลเดอร์ workspace (`AIAT_EVIDENCE_ROOT`; ค่าเริ่มต้นคือโฟลเดอร์แม่ของ repo นี้) รันคำสั่งเดียว:
+สำหรับ source ลำดับใหม่ที่ยังไม่อยู่ใน catalog ให้ลงทะเบียนใน canonical evidence workspace ก่อน โดยรันคำสั่งเดียวในโฟลเดอร์ workspace (`AIAT_EVIDENCE_ROOT`; ค่าเริ่มต้นคือโฟลเดอร์แม่ของ repo นี้):
 
 ```powershell
 python scripts/new_source.py <url> --name "ชื่อไทย" --group "ฝ่าย ..."
